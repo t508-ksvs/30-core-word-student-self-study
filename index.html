@@ -42,7 +42,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
 
 /* Slides */
 .slide {
-  position: absolute; inset: 0;
+  position: absolute; inset: 0; bottom: 48px;
   display: flex; flex-direction: column;
   opacity: 0; pointer-events: none;
   transform: translateX(50px);
@@ -237,7 +237,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
   transition: border-color 0.15s, transform 0.15s; flex-shrink: 0;
 }
 .overview-thumb:hover { border-color: var(--c1); transform: scale(1.04); }
-.overview-thumb img  { width: 100%; height: 100%; object-fit: cover; object-position: right; }
+.overview-thumb img  { width: 100%; height: 100%; object-fit: contain; object-position: center; background: #111318; }
 .overview-thumb-lbl  {
   position: absolute; inset: 0; display: flex; align-items: flex-end;
   padding: 0.35rem 0.45rem;
@@ -335,8 +335,10 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 @media (max-width: 760px) {
-  .slide-word { flex-direction: column; }
-  .word-panel { width: 100%; max-height: 48%; padding: .8rem .9rem; gap: .55rem; border-right: 0; border-bottom: 1px solid var(--border); }
+  .slide-word { flex-direction: column; overflow-y: auto; overscroll-behavior: contain; }
+  .word-panel { width: 100%; max-height: none; flex: 0 0 auto; overflow: visible; padding: .8rem .9rem; gap: .55rem; border-right: 0; border-bottom: 1px solid var(--border); }
+  .word-image { flex: 0 0 auto; width: 100%; overflow: visible; padding: .5rem; }
+  .word-image img { width: 100%; height: auto; }
   .word-en { font-size: 1.65rem; }
   .word-memory { padding: .55rem .7rem; font-size: .78rem; }
   .word-roots { gap: .25rem; }
@@ -531,7 +533,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
 
         <div class="text-overview-item" onclick="gotoId('word-18')">
           <span class="text-overview-num">18.</span>
-          <span class="text-overview-word"><span style="color:#7c9ef8; font-weight:700;">psycho</span><span style="color:#f0a868; font-weight:700;">logy</span><span style="color:#68d9b0; font-weight:700;">ist</span></span>
+          <span class="text-overview-word"><span style="color:#7c9ef8; font-weight:700;">psycho</span><span style="color:#f0a868; font-weight:700;">log</span><span style="color:#68d9b0; font-weight:700;">ist</span></span>
           <span style="color:#6070a0; margin:0 8px;">=</span>
           <span class="text-overview-eq"><span style="color:#7c9ef8">mind</span><span style="color:#6070a0; margin:0 4px;">+</span><span style="color:#f0a868">study</span><span style="color:#6070a0; margin:0 4px;">+</span><span style="color:#68d9b0">expert</span></span>
           <span style="color:#f0a868; font-family:var(--mono); margin-left:auto; font-size:0.9em;">n.</span>
@@ -540,9 +542,9 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
 
         <div class="text-overview-item" onclick="gotoId('word-19')">
           <span class="text-overview-num">19.</span>
-          <span class="text-overview-word"><span style="color:#7c9ef8; font-weight:700;">ir</span><span style="color:#f0a868; font-weight:700;">vers</span><span style="color:#68d9b0; font-weight:700;">ible</span></span>
+          <span class="text-overview-word"><span style="color:#7c9ef8; font-weight:700;">ir</span><span style="color:#e070c0; font-weight:700;">re</span><span style="color:#f0a868; font-weight:700;">vers</span><span style="color:#68d9b0; font-weight:700;">ible</span></span>
           <span style="color:#6070a0; margin:0 8px;">=</span>
-          <span class="text-overview-eq"><span style="color:#7c9ef8">not</span><span style="color:#6070a0; margin:0 4px;">+</span><span style="color:#f0a868">turn</span><span style="color:#6070a0; margin:0 4px;">+</span><span style="color:#68d9b0">able</span></span>
+          <span class="text-overview-eq"><span style="color:#7c9ef8">not</span><span style="color:#6070a0; margin:0 4px;">+</span><span style="color:#e070c0">back</span><span style="color:#6070a0; margin:0 4px;">+</span><span style="color:#f0a868">turn</span><span style="color:#6070a0; margin:0 4px;">+</span><span style="color:#68d9b0">able</span></span>
           <span style="color:#f0a868; font-family:var(--mono); margin-left:auto; font-size:0.9em;">adj.</span>
           <span style="color:#68d9b0; margin-left:8px; font-weight:600;">不可逆的</span>
         </div>
@@ -609,7 +611,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
 
         <div class="text-overview-item" onclick="gotoId('word-26')">
           <span class="text-overview-num">26.</span>
-          <span class="text-overview-word"><span style="color:#7c9ef8; font-weight:700;">dia</span><span style="color:#f0a868; font-weight:700;">gno</span></span>
+          <span class="text-overview-word"><span style="color:#7c9ef8; font-weight:700;">dia</span><span style="color:#f0a868; font-weight:700;">gnose</span></span>
           <span style="color:#6070a0; margin:0 8px;">=</span>
           <span class="text-overview-eq"><span style="color:#7c9ef8">through</span><span style="color:#6070a0; margin:0 4px;">+</span><span style="color:#f0a868">know</span></span>
           <span style="color:#f0a868; font-family:var(--mono); margin-left:auto; font-size:0.9em;">v.</span>
@@ -664,7 +666,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
         <div class="word-memory">dis<strong>（分開）</strong>+ miss<strong>（送走）</strong>→ 分開地送走 → 解散、開除</div>
       </div>
       <div class="word-image">
-        <img src="images/01_CG_dismiss.png" alt="dismiss" loading="lazy">
+        <img src="images/01_CGdismiss_v2.webp" alt="dismiss" loading="lazy">
       </div>
       <div class="notes"></div>
     </section>
@@ -679,7 +681,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
         <div class="word-memory">in<strong>（不）</strong>+ aud<strong>（聽）</strong>+ ible<strong>（能…的）</strong>→ 不能被聽到的</div>
       </div>
       <div class="word-image">
-        <img src="images/02_CGinaudible.png" alt="inaudible" loading="lazy">
+        <img src="images/02_CGinaudible_v2.webp" alt="inaudible" loading="lazy">
       </div>
       <div class="notes"></div>
     </section>
@@ -694,7 +696,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
         <div class="word-memory">super<strong>（在上方）</strong>+ vise<strong>（看）</strong>→ 在上方盯著看 → 監督</div>
       </div>
       <div class="word-image">
-        <img src="images/03_CG_supervise.png" alt="supervise" loading="lazy">
+        <img src="images/03_CGsupervise_v2.webp" alt="supervise" loading="lazy">
       </div>
       <div class="notes"></div>
     </section>
@@ -709,7 +711,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
         <div class="word-memory">intro<strong>（向內）</strong>+ spect<strong>（看）</strong>→ 往自己心裡看 → 內省</div>
       </div>
       <div class="word-image">
-        <img src="images/04_CG_introspect.png" alt="introspect" loading="lazy">
+        <img src="images/04_CGintrospect_v2.webp" alt="introspect" loading="lazy">
       </div>
       <div class="notes"></div>
     </section>
@@ -724,7 +726,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
         <div class="word-memory">inter<strong>（之間）</strong>+ med<strong>（中間）</strong>+ ate<strong>（形容詞）</strong>→ 夾在中間 → 中級</div>
       </div>
       <div class="word-image">
-        <img src="images/05_CG_intermediate.png" alt="intermediate" loading="lazy">
+        <img src="images/05_CGintermediate_v2.webp" alt="intermediate" loading="lazy">
       </div>
       <div class="notes"></div>
     </section>
@@ -739,7 +741,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
         <div class="word-memory">pre<strong>（預先）</strong>+ dict<strong>（說）</strong>→ 事情未發生就先說出來 → 預測</div>
       </div>
       <div class="word-image">
-        <img src="images/06CG_predict.png" alt="predict" loading="lazy">
+        <img src="images/06_CGpredict_v2.webp" alt="predict" loading="lazy">
       </div>
       <div class="notes"></div>
     </section>
@@ -754,7 +756,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
         <div class="word-memory">pro<strong>（向前）</strong>+ pose<strong>（放）</strong>→ 把想法放到大家面前 → 提議 / 求婚</div>
       </div>
       <div class="word-image">
-        <img src="images/07_CG_propose.png" alt="propose" loading="lazy">
+        <img src="images/07_CGpropose_v2.webp" alt="propose" loading="lazy">
       </div>
       <div class="notes"></div>
     </section>
@@ -769,7 +771,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
         <div class="word-memory">per<strong>（始終）</strong>+ sist<strong>（站立）</strong>→ 從頭到尾穩穩站著 → 堅持</div>
       </div>
       <div class="word-image">
-        <img src="images/08_CC_persist.png" alt="persist" loading="lazy">
+        <img src="images/08_CGpersist_v2.webp" alt="persist" loading="lazy">
       </div>
       <div class="notes"></div>
     </section>
@@ -784,7 +786,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
         <div class="word-memory">trans<strong>（橫跨）</strong>+ port<strong>（攜帶）</strong>→ 橫跨帶過去 → 運輸</div>
       </div>
       <div class="word-image">
-        <img src="images/09_CG_transport_students.png" alt="transport" loading="lazy">
+        <img src="images/09_CGtransport_v2.webp" alt="transport" loading="lazy">
       </div>
       <div class="notes"></div>
     </section>
@@ -799,7 +801,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
         <div class="word-memory">re<strong>（往回）</strong>+ ject<strong>（丟）</strong>→ 把東西往回丟 → 拒絕</div>
       </div>
       <div class="word-image">
-        <img src="images/10_CC_reject.png" alt="reject" loading="lazy">
+        <img src="images/10_CGreject_v2.webp" alt="reject" loading="lazy">
       </div>
       <div class="notes"></div>
     </section>
@@ -823,7 +825,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
         <div class="word-memory">sus<strong>（在下撐住）</strong>+ tain<strong>（握住）</strong>+ ability<strong>（能力）</strong>→ 在下面撐住地球的能力</div>
       </div>
       <div class="word-image">
-        <img src="images/11_CC_sustainability.png" alt="sustainability" loading="lazy">
+        <img src="images/11_CGsustainability_v2.webp" alt="sustainability" loading="lazy">
       </div>
       <div class="notes"></div>
     </section>
@@ -838,7 +840,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
         <div class="word-memory">anti<strong>（抗、反）</strong>+ gen<strong>（產生）</strong>→ 引起身體產生對抗反應 → 抗原</div>
       </div>
       <div class="word-image">
-        <img src="images/12_CC_antigen.png" alt="antigen" loading="lazy">
+        <img src="images/12_CGantigen_v2.webp" alt="antigen" loading="lazy">
       </div>
       <div class="notes"></div>
     </section>
@@ -853,7 +855,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
         <div class="word-memory">con<strong>（一起）</strong>+ fer<strong>（帶來）</strong>+ ence<strong>（名詞）</strong>→ 大家把意見一起帶來 → 會議</div>
       </div>
       <div class="word-image">
-        <img src="images/13_CC_conference.png" alt="conference" loading="lazy">
+        <img src="images/13_CGconference_v2.webp" alt="conference" loading="lazy">
       </div>
       <div class="notes"></div>
     </section>
@@ -868,7 +870,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
         <div class="word-memory">circum<strong>（周圍）</strong>+ scribe<strong>（畫/寫）</strong>→ 在周圍畫一個圈 → 限制</div>
       </div>
       <div class="word-image">
-        <img src="images/14_CG_circumscribe_general.png" alt="circumscribe" loading="lazy">
+        <img src="images/14_CGcircumscribe_v2.webp" alt="circumscribe" loading="lazy">
       </div>
       <div class="notes"></div>
     </section>
@@ -883,7 +885,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
         <div class="word-memory">auto<strong>（自己）</strong>+ bio<strong>（生命）</strong>+ graphy<strong>（寫）</strong>→ 自己寫自己的生命故事</div>
       </div>
       <div class="word-image">
-        <img src="images/15_CG_autobiography_general.png" alt="autobiography" loading="lazy">
+        <img src="images/15_CGautobiography_v2.webp" alt="autobiography" loading="lazy">
       </div>
       <div class="notes"></div>
     </section>
@@ -898,7 +900,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
         <div class="word-memory">manu<strong>（手）</strong>+ fac<strong>（做）</strong>+ ture<strong>（名詞）</strong>→ 用手做出來 → 製造</div>
       </div>
       <div class="word-image">
-        <img src="images/16_CG_manufacture_general.png" alt="manufacture" loading="lazy">
+        <img src="images/16_CGmanufacture_v2.webp" alt="manufacture" loading="lazy">
       </div>
       <div class="notes"></div>
     </section>
@@ -913,7 +915,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
         <div class="word-memory">de<strong>（往下）</strong>+ struct<strong>（建造）</strong>+ ion<strong>（名詞）</strong>→ 把建好的東西弄倒</div>
       </div>
       <div class="word-image">
-        <img src="images/17_CG_destruction_general.png" alt="destruction" loading="lazy">
+        <img src="images/17_CGdestruction_v2.webp" alt="destruction" loading="lazy">
       </div>
       <div class="notes"></div>
     </section>
@@ -923,12 +925,12 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
         <div class="word-num">No. 18 / 30</div>
         <div class="word-en">psychologist<span class="word-pos">n.</span></div>
         <div class="word-zh">心理學家</div>
-        <div class="word-roots"><span class="root-chip" style="border-color:#7c9ef850"><span class="root-chip-en" style="color:#7c9ef8">psycho-</span><span class="root-chip-zh">mind心智</span></span><span class="root-sep">+</span><span class="root-chip" style="border-color:#f0a86850"><span class="root-chip-en" style="color:#f0a868">log(y)</span><span class="root-chip-zh">study學科</span></span><span class="root-sep">+</span><span class="root-chip" style="border-color:#68d9b050"><span class="root-chip-en" style="color:#68d9b0">-ist</span><span class="root-chip-zh">expert專家</span></span></div>
+        <div class="word-roots"><span class="root-chip" style="border-color:#7c9ef850"><span class="root-chip-en" style="color:#7c9ef8">psycho-</span><span class="root-chip-zh">mind心智</span></span><span class="root-sep">+</span><span class="root-chip" style="border-color:#f0a86850"><span class="root-chip-en" style="color:#f0a868">log</span><span class="root-chip-zh">study學科</span></span><span class="root-sep">+</span><span class="root-chip" style="border-color:#68d9b050"><span class="root-chip-en" style="color:#68d9b0">-ist</span><span class="root-chip-zh">expert專家</span></span></div>
         <div class="word-divider"></div>
-        <div class="word-memory">psycho<strong>（心智）</strong>+ logy<strong>（學科）</strong>+ ist<strong>（專家）</strong>→ 研究心理的專家</div>
+        <div class="word-memory">psycho<strong>（心智）</strong>+ log<strong>（學科）</strong>+ ist<strong>（專家）</strong>→ 研究心理的專家</div>
       </div>
       <div class="word-image">
-        <img src="images/18_CGpsychology.png" alt="psychologist" loading="lazy">
+        <img src="images/18_CGpsychologist_v2.webp" alt="psychologist" loading="lazy">
       </div>
       <div class="notes"></div>
     </section>
@@ -938,12 +940,12 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
         <div class="word-num">No. 19 / 30</div>
         <div class="word-en">irreversible<span class="word-pos">adj.</span></div>
         <div class="word-zh">不可逆的</div>
-        <div class="word-roots"><span class="root-chip" style="border-color:#7c9ef850"><span class="root-chip-en" style="color:#7c9ef8">ir-</span><span class="root-chip-zh">not不</span></span><span class="root-sep">+</span><span class="root-chip" style="border-color:#f0a86850"><span class="root-chip-en" style="color:#f0a868">vers</span><span class="root-chip-zh">turn轉</span></span><span class="root-sep">+</span><span class="root-chip" style="border-color:#68d9b050"><span class="root-chip-en" style="color:#68d9b0">-ible</span><span class="root-chip-zh">able能…的</span></span></div>
+        <div class="word-roots"><span class="root-chip" style="border-color:#7c9ef850"><span class="root-chip-en" style="color:#7c9ef8">ir-</span><span class="root-chip-zh">not不</span></span><span class="root-sep">+</span><span class="root-chip" style="border-color:#e070c050"><span class="root-chip-en" style="color:#e070c0">re-</span><span class="root-chip-zh">back回</span></span><span class="root-sep">+</span><span class="root-chip" style="border-color:#f0a86850"><span class="root-chip-en" style="color:#f0a868">vers</span><span class="root-chip-zh">turn轉</span></span><span class="root-sep">+</span><span class="root-chip" style="border-color:#68d9b050"><span class="root-chip-en" style="color:#68d9b0">-ible</span><span class="root-chip-zh">able能…的</span></span></div>
         <div class="word-divider"></div>
-        <div class="word-memory">ir<strong>（不）</strong>+ vers<strong>（轉）</strong>+ ible<strong>（能…的）</strong>→ 無法轉回去的 → 不可逆</div>
+        <div class="word-memory">ir<strong>（不）</strong>+ re<strong>（回）</strong>+ vers<strong>（轉）</strong>+ ible<strong>（能…的）</strong>→ 無法轉回去的 → 不可逆</div>
       </div>
       <div class="word-image">
-        <img src="images/19_GG_irreversible.png" alt="irreversible" loading="lazy">
+        <img src="images/19_CGirreversible_v2.webp" alt="irreversible" loading="lazy">
       </div>
       <div class="notes"></div>
     </section>
@@ -958,7 +960,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
         <div class="word-memory">e<strong>（出去）</strong>+ vac<strong>（空）</strong>+ ate<strong>（動詞）</strong>→ 把裡面的人清空送出去 → 疏散</div>
       </div>
       <div class="word-image">
-        <img src="images/20_CC_evacuate2.png" alt="evacuate" loading="lazy">
+        <img src="images/20_CGevacuate_v2.webp" alt="evacuate" loading="lazy">
       </div>
       <div class="notes"></div>
     </section>
@@ -982,7 +984,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
         <div class="word-memory">contra<strong>（相反）</strong>+ vene<strong>（來）</strong>→ 反著方向走來 → 違反規定</div>
       </div>
       <div class="word-image">
-        <img src="images/21_CC_contravene.png" alt="contravene" loading="lazy">
+        <img src="images/21_CGcontravene_v2.webp" alt="contravene" loading="lazy">
       </div>
       <div class="notes"></div>
     </section>
@@ -997,7 +999,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
         <div class="word-memory">se<strong>（分開）</strong>+ lect<strong>（選）</strong>+ ive<strong>（形容詞）</strong>→ 精挑細選後分開 → 有選擇性的</div>
       </div>
       <div class="word-image">
-        <img src="images/22_CGselective.png" alt="selective" loading="lazy">
+        <img src="images/22_CGselective_v2.webp" alt="selective" loading="lazy">
       </div>
       <div class="notes"></div>
     </section>
@@ -1012,7 +1014,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
         <div class="word-memory">ab<strong>（離開）</strong>+ duct<strong>（引導）</strong>→ 把人引導離開 → 誘拐</div>
       </div>
       <div class="word-image">
-        <img src="images/23_CGabduct.png" alt="abduct" loading="lazy">
+        <img src="images/23_CGabduct_v2.webp" alt="abduct" loading="lazy">
       </div>
       <div class="notes"></div>
     </section>
@@ -1027,7 +1029,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
         <div class="word-memory">at<strong>（朝向）</strong>+ tract<strong>（拉）</strong>+ ive<strong>（形容詞）</strong>→ 把你朝著它拉過去 → 有吸引力的</div>
       </div>
       <div class="word-image">
-        <img src="images/24_CGattractive.png" alt="attractive" loading="lazy">
+        <img src="images/24_CGattractive_v2.webp" alt="attractive" loading="lazy">
       </div>
       <div class="notes"></div>
     </section>
@@ -1042,7 +1044,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
         <div class="word-memory">ne<strong>（不）</strong>+ cess<strong>（走）</strong>+ ary<strong>（形容詞）</strong>→ 沒有它你就不能走 → 必要的</div>
       </div>
       <div class="word-image">
-        <img src="images/25_CGnecessary.png" alt="necessary" loading="lazy">
+        <img src="images/25_CGnecessary_v2.webp" alt="necessary" loading="lazy">
       </div>
       <div class="notes"></div>
     </section>
@@ -1052,12 +1054,12 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
         <div class="word-num">No. 26 / 30</div>
         <div class="word-en">diagnose<span class="word-pos">v.</span></div>
         <div class="word-zh">診斷</div>
-        <div class="word-roots"><span class="root-chip" style="border-color:#7c9ef850"><span class="root-chip-en" style="color:#7c9ef8">dia-</span><span class="root-chip-zh">through穿越</span></span><span class="root-sep">+</span><span class="root-chip" style="border-color:#f0a86850"><span class="root-chip-en" style="color:#f0a868">gno</span><span class="root-chip-zh">know知道</span></span></div>
+        <div class="word-roots"><span class="root-chip" style="border-color:#7c9ef850"><span class="root-chip-en" style="color:#7c9ef8">dia-</span><span class="root-chip-zh">through穿越</span></span><span class="root-sep">+</span><span class="root-chip" style="border-color:#f0a86850"><span class="root-chip-en" style="color:#f0a868">gnose</span><span class="root-chip-zh">know知道</span></span></div>
         <div class="word-divider"></div>
-        <div class="word-memory">dia<strong>（穿越）</strong>+ gno<strong>（知道）</strong>→ 穿越表象去了解病因 → 診斷</div>
+        <div class="word-memory">dia<strong>（穿越）</strong>+ gnose<strong>（知道）</strong>→ 穿越表象去了解病因 → 診斷</div>
       </div>
       <div class="word-image">
-        <img src="images/26_CGdiagnose.png" alt="diagnose" loading="lazy">
+        <img src="images/26_CGdiagnose_v2.webp" alt="diagnose" loading="lazy">
       </div>
       <div class="notes"></div>
     </section>
@@ -1072,7 +1074,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
         <div class="word-memory">spir<strong>（呼吸/靈魂）</strong>+ it<strong>（走）</strong>+ ual<strong>（形容詞）</strong>→ 靈魂在運行 → 精神的</div>
       </div>
       <div class="word-image">
-        <img src="images/27_CGspiritual2.png" alt="spiritual" loading="lazy">
+        <img src="images/27_CGspiritual_v2.webp" alt="spiritual" loading="lazy">
       </div>
       <div class="notes"></div>
     </section>
@@ -1087,7 +1089,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
         <div class="word-memory">ob<strong>（加強）</strong>+ serve<strong>（看守）</strong>→ 專心地看守 → 觀察 / 遵守</div>
       </div>
       <div class="word-image">
-        <img src="images/28_CGobserve.png" alt="observe" loading="lazy">
+        <img src="images/28_CGobserve_v2.webp" alt="observe" loading="lazy">
       </div>
       <div class="notes"></div>
     </section>
@@ -1102,7 +1104,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
         <div class="word-memory">bene<strong>（好）</strong>+ fit<strong>（做）</strong>→ 做出對大家都好的事 → 益處</div>
       </div>
       <div class="word-image">
-        <img src="images/29_CGbenefit.png" alt="benefit" loading="lazy">
+        <img src="images/29_CGbenefit_v2.webp" alt="benefit" loading="lazy">
       </div>
       <div class="notes"></div>
     </section>
@@ -1117,7 +1119,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
         <div class="word-memory">in<strong>（進入）</strong>+ tens<strong>（拉緊）</strong>+ ify<strong>（使…）</strong>→ 使進入拉緊的極限 → 加強</div>
       </div>
       <div class="word-image">
-        <img src="images/30_CGintensify.png" alt="intensify" loading="lazy">
+        <img src="images/30_CGintensify_v2.webp" alt="intensify" loading="lazy">
       </div>
       <div class="notes"></div>
     </section>
@@ -1173,38 +1175,38 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
   <div class="overview-thumb" onclick="gotoFromOverview(1)"><div class="overview-thumb-lbl">2. 30字總覽 (1-10)</div></div>
   <div class="overview-thumb" onclick="gotoFromOverview(2)"><div class="overview-thumb-lbl">3. 30字總覽 (11-20)</div></div>
   <div class="overview-thumb" onclick="gotoFromOverview(3)"><div class="overview-thumb-lbl">4. 30字總覽 (21-30)</div></div>
-  <div class="overview-thumb" onclick="gotoFromOverview(4)"><img src="images/01_CG_dismiss.png" alt="dismiss"><div class="overview-thumb-lbl">5. dismiss</div></div>
-  <div class="overview-thumb" onclick="gotoFromOverview(5)"><img src="images/02_CGinaudible.png" alt="inaudible"><div class="overview-thumb-lbl">6. inaudible</div></div>
-  <div class="overview-thumb" onclick="gotoFromOverview(6)"><img src="images/03_CG_supervise.png" alt="supervise"><div class="overview-thumb-lbl">7. supervise</div></div>
-  <div class="overview-thumb" onclick="gotoFromOverview(7)"><img src="images/04_CG_introspect.png" alt="introspect"><div class="overview-thumb-lbl">8. introspect</div></div>
-  <div class="overview-thumb" onclick="gotoFromOverview(8)"><img src="images/05_CG_intermediate.png" alt="intermediate"><div class="overview-thumb-lbl">9. intermediate</div></div>
-  <div class="overview-thumb" onclick="gotoFromOverview(9)"><img src="images/06CG_predict.png" alt="predict"><div class="overview-thumb-lbl">10. predict</div></div>
-  <div class="overview-thumb" onclick="gotoFromOverview(10)"><img src="images/07_CG_propose.png" alt="propose"><div class="overview-thumb-lbl">11. propose</div></div>
-  <div class="overview-thumb" onclick="gotoFromOverview(11)"><img src="images/08_CC_persist.png" alt="persist"><div class="overview-thumb-lbl">12. persist</div></div>
-  <div class="overview-thumb" onclick="gotoFromOverview(12)"><img src="images/09_CG_transport_students.png" alt="transport"><div class="overview-thumb-lbl">13. transport</div></div>
-  <div class="overview-thumb" onclick="gotoFromOverview(13)"><img src="images/10_CC_reject.png" alt="reject"><div class="overview-thumb-lbl">14. reject</div></div>
+  <div class="overview-thumb" onclick="gotoFromOverview(4)"><img src="images/01_CGdismiss_v2.webp" alt="dismiss"><div class="overview-thumb-lbl">5. dismiss</div></div>
+  <div class="overview-thumb" onclick="gotoFromOverview(5)"><img src="images/02_CGinaudible_v2.webp" alt="inaudible"><div class="overview-thumb-lbl">6. inaudible</div></div>
+  <div class="overview-thumb" onclick="gotoFromOverview(6)"><img src="images/03_CGsupervise_v2.webp" alt="supervise"><div class="overview-thumb-lbl">7. supervise</div></div>
+  <div class="overview-thumb" onclick="gotoFromOverview(7)"><img src="images/04_CGintrospect_v2.webp" alt="introspect"><div class="overview-thumb-lbl">8. introspect</div></div>
+  <div class="overview-thumb" onclick="gotoFromOverview(8)"><img src="images/05_CGintermediate_v2.webp" alt="intermediate"><div class="overview-thumb-lbl">9. intermediate</div></div>
+  <div class="overview-thumb" onclick="gotoFromOverview(9)"><img src="images/06_CGpredict_v2.webp" alt="predict"><div class="overview-thumb-lbl">10. predict</div></div>
+  <div class="overview-thumb" onclick="gotoFromOverview(10)"><img src="images/07_CGpropose_v2.webp" alt="propose"><div class="overview-thumb-lbl">11. propose</div></div>
+  <div class="overview-thumb" onclick="gotoFromOverview(11)"><img src="images/08_CGpersist_v2.webp" alt="persist"><div class="overview-thumb-lbl">12. persist</div></div>
+  <div class="overview-thumb" onclick="gotoFromOverview(12)"><img src="images/09_CGtransport_v2.webp" alt="transport"><div class="overview-thumb-lbl">13. transport</div></div>
+  <div class="overview-thumb" onclick="gotoFromOverview(13)"><img src="images/10_CGreject_v2.webp" alt="reject"><div class="overview-thumb-lbl">14. reject</div></div>
   <div class="overview-thumb" onclick="gotoFromOverview(14)"><img src="images/CC_all1-10.png" alt="Review 1–10"><div class="overview-thumb-lbl">15. Review 1–10</div></div>
-  <div class="overview-thumb" onclick="gotoFromOverview(15)"><img src="images/11_CC_sustainability.png" alt="sustainability"><div class="overview-thumb-lbl">16. sustainability</div></div>
-  <div class="overview-thumb" onclick="gotoFromOverview(16)"><img src="images/12_CC_antigen.png" alt="antigen"><div class="overview-thumb-lbl">17. antigen</div></div>
-  <div class="overview-thumb" onclick="gotoFromOverview(17)"><img src="images/13_CC_conference.png" alt="conference"><div class="overview-thumb-lbl">18. conference</div></div>
-  <div class="overview-thumb" onclick="gotoFromOverview(18)"><img src="images/14_CG_circumscribe_general.png" alt="circumscribe"><div class="overview-thumb-lbl">19. circumscribe</div></div>
-  <div class="overview-thumb" onclick="gotoFromOverview(19)"><img src="images/15_CG_autobiography_general.png" alt="autobiography"><div class="overview-thumb-lbl">20. autobiography</div></div>
-  <div class="overview-thumb" onclick="gotoFromOverview(20)"><img src="images/16_CG_manufacture_general.png" alt="manufacture"><div class="overview-thumb-lbl">21. manufacture</div></div>
-  <div class="overview-thumb" onclick="gotoFromOverview(21)"><img src="images/17_CG_destruction_general.png" alt="destruction"><div class="overview-thumb-lbl">22. destruction</div></div>
-  <div class="overview-thumb" onclick="gotoFromOverview(22)"><img src="images/18_CGpsychology.png" alt="psychologist"><div class="overview-thumb-lbl">23. psychologist</div></div>
-  <div class="overview-thumb" onclick="gotoFromOverview(23)"><img src="images/19_GG_irreversible.png" alt="irreversible"><div class="overview-thumb-lbl">24. irreversible</div></div>
-  <div class="overview-thumb" onclick="gotoFromOverview(24)"><img src="images/20_CC_evacuate2.png" alt="evacuate"><div class="overview-thumb-lbl">25. evacuate</div></div>
+  <div class="overview-thumb" onclick="gotoFromOverview(15)"><img src="images/11_CGsustainability_v2.webp" alt="sustainability"><div class="overview-thumb-lbl">16. sustainability</div></div>
+  <div class="overview-thumb" onclick="gotoFromOverview(16)"><img src="images/12_CGantigen_v2.webp" alt="antigen"><div class="overview-thumb-lbl">17. antigen</div></div>
+  <div class="overview-thumb" onclick="gotoFromOverview(17)"><img src="images/13_CGconference_v2.webp" alt="conference"><div class="overview-thumb-lbl">18. conference</div></div>
+  <div class="overview-thumb" onclick="gotoFromOverview(18)"><img src="images/14_CGcircumscribe_v2.webp" alt="circumscribe"><div class="overview-thumb-lbl">19. circumscribe</div></div>
+  <div class="overview-thumb" onclick="gotoFromOverview(19)"><img src="images/15_CGautobiography_v2.webp" alt="autobiography"><div class="overview-thumb-lbl">20. autobiography</div></div>
+  <div class="overview-thumb" onclick="gotoFromOverview(20)"><img src="images/16_CGmanufacture_v2.webp" alt="manufacture"><div class="overview-thumb-lbl">21. manufacture</div></div>
+  <div class="overview-thumb" onclick="gotoFromOverview(21)"><img src="images/17_CGdestruction_v2.webp" alt="destruction"><div class="overview-thumb-lbl">22. destruction</div></div>
+  <div class="overview-thumb" onclick="gotoFromOverview(22)"><img src="images/18_CGpsychologist_v2.webp" alt="psychologist"><div class="overview-thumb-lbl">23. psychologist</div></div>
+  <div class="overview-thumb" onclick="gotoFromOverview(23)"><img src="images/19_CGirreversible_v2.webp" alt="irreversible"><div class="overview-thumb-lbl">24. irreversible</div></div>
+  <div class="overview-thumb" onclick="gotoFromOverview(24)"><img src="images/20_CGevacuate_v2.webp" alt="evacuate"><div class="overview-thumb-lbl">25. evacuate</div></div>
   <div class="overview-thumb" onclick="gotoFromOverview(25)"><img src="images/CC_all11-20.png" alt="Review 11–20"><div class="overview-thumb-lbl">26. Review 11–20</div></div>
-  <div class="overview-thumb" onclick="gotoFromOverview(26)"><img src="images/21_CC_contravene.png" alt="contravene"><div class="overview-thumb-lbl">27. contravene</div></div>
-  <div class="overview-thumb" onclick="gotoFromOverview(27)"><img src="images/22_CGselective.png" alt="selective"><div class="overview-thumb-lbl">28. selective</div></div>
-  <div class="overview-thumb" onclick="gotoFromOverview(28)"><img src="images/23_CGabduct.png" alt="abduct"><div class="overview-thumb-lbl">29. abduct</div></div>
-  <div class="overview-thumb" onclick="gotoFromOverview(29)"><img src="images/24_CGattractive.png" alt="attractive"><div class="overview-thumb-lbl">30. attractive</div></div>
-  <div class="overview-thumb" onclick="gotoFromOverview(30)"><img src="images/25_CGnecessary.png" alt="necessary"><div class="overview-thumb-lbl">31. necessary</div></div>
-  <div class="overview-thumb" onclick="gotoFromOverview(31)"><img src="images/26_CGdiagnose.png" alt="diagnose"><div class="overview-thumb-lbl">32. diagnose</div></div>
-  <div class="overview-thumb" onclick="gotoFromOverview(32)"><img src="images/27_CGspiritual2.png" alt="spiritual"><div class="overview-thumb-lbl">33. spiritual</div></div>
-  <div class="overview-thumb" onclick="gotoFromOverview(33)"><img src="images/28_CGobserve.png" alt="observe"><div class="overview-thumb-lbl">34. observe</div></div>
-  <div class="overview-thumb" onclick="gotoFromOverview(34)"><img src="images/29_CGbenefit.png" alt="benefit"><div class="overview-thumb-lbl">35. benefit</div></div>
-  <div class="overview-thumb" onclick="gotoFromOverview(35)"><img src="images/30_CGintensify.png" alt="intensify"><div class="overview-thumb-lbl">36. intensify</div></div>
+  <div class="overview-thumb" onclick="gotoFromOverview(26)"><img src="images/21_CGcontravene_v2.webp" alt="contravene"><div class="overview-thumb-lbl">27. contravene</div></div>
+  <div class="overview-thumb" onclick="gotoFromOverview(27)"><img src="images/22_CGselective_v2.webp" alt="selective"><div class="overview-thumb-lbl">28. selective</div></div>
+  <div class="overview-thumb" onclick="gotoFromOverview(28)"><img src="images/23_CGabduct_v2.webp" alt="abduct"><div class="overview-thumb-lbl">29. abduct</div></div>
+  <div class="overview-thumb" onclick="gotoFromOverview(29)"><img src="images/24_CGattractive_v2.webp" alt="attractive"><div class="overview-thumb-lbl">30. attractive</div></div>
+  <div class="overview-thumb" onclick="gotoFromOverview(30)"><img src="images/25_CGnecessary_v2.webp" alt="necessary"><div class="overview-thumb-lbl">31. necessary</div></div>
+  <div class="overview-thumb" onclick="gotoFromOverview(31)"><img src="images/26_CGdiagnose_v2.webp" alt="diagnose"><div class="overview-thumb-lbl">32. diagnose</div></div>
+  <div class="overview-thumb" onclick="gotoFromOverview(32)"><img src="images/27_CGspiritual_v2.webp" alt="spiritual"><div class="overview-thumb-lbl">33. spiritual</div></div>
+  <div class="overview-thumb" onclick="gotoFromOverview(33)"><img src="images/28_CGobserve_v2.webp" alt="observe"><div class="overview-thumb-lbl">34. observe</div></div>
+  <div class="overview-thumb" onclick="gotoFromOverview(34)"><img src="images/29_CGbenefit_v2.webp" alt="benefit"><div class="overview-thumb-lbl">35. benefit</div></div>
+  <div class="overview-thumb" onclick="gotoFromOverview(35)"><img src="images/30_CGintensify_v2.webp" alt="intensify"><div class="overview-thumb-lbl">36. intensify</div></div>
   <div class="overview-thumb" onclick="gotoFromOverview(36)"><img src="images/CC_all21-30.png" alt="Review 21–30"><div class="overview-thumb-lbl">37. Review 21–30</div></div>
   <div class="overview-thumb" onclick="gotoFromOverview(37)"><img src="images/00_CG30.png" alt="Final Review"><div class="overview-thumb-lbl">38. Final Review</div></div>
   <div class="overview-thumb" onclick="gotoFromOverview(38)"><div style="background:#161922;width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#7c9ef8;font-weight:bold;">30 Words</div><div class="overview-thumb-lbl">39. 30字清單</div></div>
