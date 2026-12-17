@@ -237,7 +237,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
   transition: border-color 0.15s, transform 0.15s; flex-shrink: 0;
 }
 .overview-thumb:hover { border-color: var(--c1); transform: scale(1.04); }
-.overview-thumb img  { width: 100%; height: 100%; object-fit: cover; object-position: right; }
+.overview-thumb img  { width: 100%; height: 100%; object-fit: contain; object-position: center; background: #111318; }
 .overview-thumb-lbl  {
   position: absolute; inset: 0; display: flex; align-items: flex-end;
   padding: 0.35rem 0.45rem;
@@ -335,8 +335,10 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 @media (max-width: 760px) {
-  .slide-word { flex-direction: column; }
-  .word-panel { width: 100%; max-height: 48%; padding: .8rem .9rem; gap: .55rem; border-right: 0; border-bottom: 1px solid var(--border); }
+  .slide-word { flex-direction: column; overflow-y: auto; overscroll-behavior: contain; }
+  .word-panel { width: 100%; max-height: none; flex: 0 0 auto; overflow: visible; padding: .8rem .9rem; gap: .55rem; border-right: 0; border-bottom: 1px solid var(--border); }
+  .word-image { flex: 0 0 auto; width: 100%; overflow: visible; padding: .5rem; }
+  .word-image img { width: 100%; height: auto; }
   .word-en { font-size: 1.65rem; }
   .word-memory { padding: .55rem .7rem; font-size: .78rem; }
   .word-roots { gap: .25rem; }
@@ -1117,7 +1119,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
         <div class="word-memory">in<strong>（進入）</strong>+ tens<strong>（拉緊）</strong>+ ify<strong>（使…）</strong>→ 使進入拉緊的極限 → 加強</div>
       </div>
       <div class="word-image">
-        <img src="images/30_CGintensify.png" alt="intensify" loading="lazy">
+        <img src="images/30_CGintensify_v2.webp" alt="intensify" loading="lazy">
       </div>
       <div class="notes"></div>
     </section>
@@ -1204,7 +1206,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f14; }
   <div class="overview-thumb" onclick="gotoFromOverview(32)"><img src="images/27_CGspiritual2.png" alt="spiritual"><div class="overview-thumb-lbl">33. spiritual</div></div>
   <div class="overview-thumb" onclick="gotoFromOverview(33)"><img src="images/28_CGobserve.png" alt="observe"><div class="overview-thumb-lbl">34. observe</div></div>
   <div class="overview-thumb" onclick="gotoFromOverview(34)"><img src="images/29_CGbenefit.png" alt="benefit"><div class="overview-thumb-lbl">35. benefit</div></div>
-  <div class="overview-thumb" onclick="gotoFromOverview(35)"><img src="images/30_CGintensify.png" alt="intensify"><div class="overview-thumb-lbl">36. intensify</div></div>
+  <div class="overview-thumb" onclick="gotoFromOverview(35)"><img src="images/30_CGintensify_v2.webp" alt="intensify"><div class="overview-thumb-lbl">36. intensify</div></div>
   <div class="overview-thumb" onclick="gotoFromOverview(36)"><img src="images/CC_all21-30.png" alt="Review 21–30"><div class="overview-thumb-lbl">37. Review 21–30</div></div>
   <div class="overview-thumb" onclick="gotoFromOverview(37)"><img src="images/00_CG30.png" alt="Final Review"><div class="overview-thumb-lbl">38. Final Review</div></div>
   <div class="overview-thumb" onclick="gotoFromOverview(38)"><div style="background:#161922;width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#7c9ef8;font-weight:bold;">30 Words</div><div class="overview-thumb-lbl">39. 30字清單</div></div>
